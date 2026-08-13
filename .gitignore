@@ -1,0 +1,7 @@
+@"
+aws/
+awscliv2.zip
+*.pem
+*.key
+.env
+"@ | Set-Content .gitignore
