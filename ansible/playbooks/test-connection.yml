@@ -1,0 +1,9 @@
+---
+- name: Test Ansible Connection
+  hosts: localhost
+  gather_facts: true
+
+  tasks:
+    - name: Display connection message
+      ansible.builtin.debug:
+        msg: "Ansible is working successfully!"

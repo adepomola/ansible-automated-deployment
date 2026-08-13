@@ -1,0 +1,11 @@
+# AWS CLI installer/files
+aws/
+awscliv2.zip
+
+# SSH private keys
+*.pem
+*.key
+
+# Secrets
+.env
+*.secret

@@ -1,0 +1,28 @@
+---
+- name: Configure Database Server
+  hosts: webserver
+  become: true
+
+  tasks:
+    - name: Install MySQL Server
+      ansible.builtin.apt:
+        name: mysql-server
+        state: present
+        update_cache: true
+
+    - name: Install PyMySQL
+      ansible.builtin.apt:
+        name: python3-pymysql
+        state: present
+
+    - name: Ensure MySQL is running
+      ansible.builtin.service:
+        name: mysql
+        state: started
+        enabled: true
+
+    - name: Create application database
+      ansible.mysql.mysql_db:
+        name: ansible_app
+        state: present
+        login_unix_socket: /run/mysqld/mysqld.sock
